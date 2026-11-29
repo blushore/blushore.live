@@ -545,7 +545,7 @@ button.btn{border:0;cursor:pointer}
       </article>
     </div>
     <div class="terms rv">
-      <ul aria-label="What you need"><li>A Mac with Apple silicon on macOS 13 or later, or a PC on Windows 10 or 11</li><li>Kept on and awake while you watch</li><li>Full quality at home on Wi-Fi</li><li>Away: about 8 Mbps upload for HD, 20 for 4K</li></ul>
+      <ul aria-label="What you need"><li>A Mac on macOS 13 or later, Apple silicon or Intel, or a PC on Windows 10 or 11</li><li>Kept on and awake while you watch</li><li>Full quality at home on Wi-Fi</li><li>Away: about 8 Mbps upload for HD, 20 for 4K</li></ul>
     </div>
   </section>
 
@@ -690,19 +690,26 @@ const ixEl=document.getElementById('ix');new IntersectionObserver(([e])=>ixEl.cl
   if(reduce){setPlay(false);sg[0].style.setProperty('--f',1)}
 })();
 
-/* downloads: the visitor's computer first, the other one as a quiet line; phones and tablets go to the price */
-const DL={mac:'https://github.com/blushore/ownplay-releases/releases/latest/download/Ownplay-Apple-Silicon.dmg',
-  win:'https://github.com/blushore/ownplay-releases/releases/latest/download/Ownplay-Setup.exe'};
+/* downloads: the visitor's computer first, the other one as a quiet line; phones and tablets go to the price.
+   Macs get the Apple silicon build unless the browser reports an Intel chip (Chromium only; Safari says Intel on every Mac). */
+const REL='https://github.com/blushore/ownplay-releases/releases/latest/download/';
+const DL={mac:REL+'Ownplay-Apple-Silicon.dmg',intel:REL+'Ownplay-Intel.dmg',win:REL+'Ownplay-Setup.exe'};
 {const ua=navigator.userAgent,touch=navigator.maxTouchPoints>1,
    os=/Windows/.test(ua)?'win':(/Macintosh/.test(ua)&&!touch)?'mac':null,
-   name={mac:'Mac',win:'Windows'};
- if(os){const other=os==='mac'?'win':'mac';
-   document.querySelectorAll('[data-dl]').forEach(a=>{a.href=DL[os];a.textContent=a.closest('.nav')?'Download':'Download for '+name[os];a.setAttribute('download','')});
-   const alt=document.querySelector('[data-alt]');
-   if(alt)alt.innerHTML=(os==='win'?'Windows may not recognise it at first: More info, then Run anyway. ':'')+`Also for <a href="${DL[other]}" download>${name[other]}</a>.`;}
+   alt=document.querySelector('[data-alt]'),
+   link=(k,t)=>`<a href="${DL[k]}" download>${t}</a>`;
+ const show=intel=>{
+   const own=os==='win'?'win':intel?'intel':'mac';
+   document.querySelectorAll('[data-dl]').forEach(a=>{a.href=DL[own];a.textContent=a.closest('.nav')?'Download':'Download for '+(os==='win'?'Windows':'Mac');a.setAttribute('download','')});
+   if(alt)alt.innerHTML=os==='win'
+     ?`Windows may not recognise it at first: More info, then Run anyway. Also for Mac: ${link('mac','Apple&nbsp;silicon')} or ${link('intel','Intel')}.`
+     :(intel?`For an Intel Mac. On Apple silicon: ${link('mac','this one')}.`:`For Apple silicon. On an Intel Mac: ${link('intel','this one')}.`)+` Also for ${link('win','Windows')}.`;};
+ if(os){show(false);
+   if(os==='mac'&&navigator.userAgentData?.getHighEntropyValues)
+     navigator.userAgentData.getHighEntropyValues(['architecture']).then(v=>{if(v.architecture==='x86')show(true)}).catch(()=>{});}
  else{document.querySelectorAll('.tk [data-dl]').forEach(a=>a.remove());
    document.querySelectorAll('[data-dl]').forEach(a=>a.textContent=a.closest('.nav')?'Get it':'Get it for Mac or Windows');
-   const alt=document.querySelector('[data-alt]');if(alt)alt.innerHTML=`Download on your computer: <a href="${DL.mac}">Mac</a> or <a href="${DL.win}">Windows</a>.`;}}
+   if(alt)alt.innerHTML=`Download on your computer: Mac (${link('mac','Apple&nbsp;silicon')} or ${link('intel','Intel')}) or ${link('win','Windows')}.`;}}
 
 /* Ownplay Pro: Paddle overlay checkout. Client token and price id are public by design.
    OWNPLAY49 ($20 off, $49) is applied by the checkout itself until it expires on 1 Jan, 00:00 PT. */
