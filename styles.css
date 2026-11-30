@@ -554,7 +554,7 @@ body[data-page="home"]:not(.is-intro):not(.menu-open):not(.sheet-open) .dots { o
 .op-w { position: absolute; height: auto; max-width: none; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 40px 80px -30px #000; }
 .op-w2 { right: clamp(22px, 2.6vw, 40px); top: 19%; width: 48%; }
 .aw-opwm { display: block; width: min(480px, 36%); height: auto; }
-.aw-op:hover .aw-go, .aw-op:focus-visible .aw-go { background: #FF0033; border-color: #FF0033; color: #050507; }
+.aw-op:hover .aw-go, .aw-op:focus-visible .aw-go { background: #FF2D2D; border-color: #FF2D2D; color: #050507; }
 @media (max-width: 860px) {
   .aw-grid { grid-template-columns: 1fr; padding-bottom: 96px; }
   .aw-opwm { width: min(420px, 60%); }
