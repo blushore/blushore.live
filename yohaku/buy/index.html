@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Yohaku Pro · Windows and the web</title>
+<meta name="description" content="Yohaku Pro for Windows and the web: every look, theme and pet, fidget toys, voice memos and reminders. $14.99 once, or $9.99 a year with 3 days free.">
+<link rel="canonical" href="https://blushore.live/yohaku/buy/">
+<meta name="theme-color" content="#040405">
+<link rel="icon" href="/assets/img/yohaku/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;800&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Yohaku's own look (night paper), token for token from #p-yohaku in /styles.css */
+:root{--bg:#040405;--panel:#121214;--cell:rgba(255,255,255,.045);--line:rgba(255,255,255,.14);--text:#f5f5f7;--text2:rgba(245,245,247,.72);--mut:rgba(235,235,245,.45);
+  --chalk:#f5f2ea;--lime:#c8f53c;--seal:#ff6a4d;--ui:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--poster:"Outfit",var(--ui);
+  --round:ui-rounded,"SF Pro Rounded","Zen Maru Gothic",var(--ui);--spring:cubic-bezier(.32,1.28,.5,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 17px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+::selection{background:var(--lime);color:#0a0a0a}
+main{position:relative;max-width:720px;margin:0 auto;padding:40px 24px 64px;min-height:100svh;display:flex;flex-direction:column}
+main::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:var(--seal);opacity:.5}
+a{color:var(--text);text-underline-offset:3px}
+.top{display:flex;align-items:center;height:48px;gap:.12em;color:var(--chalk);text-decoration:none;font:700 26px/1 var(--round);letter-spacing:-.03em;align-self:flex-start}
+.top i{font:700 10px/1 "Zen Maru Gothic",var(--round);font-style:normal;color:var(--seal);align-self:flex-start;margin-top:10px}
+h1{font:800 clamp(56px,13vw,112px)/.92 var(--poster);letter-spacing:-.04em;color:var(--chalk);margin:clamp(48px,10vh,96px) 0 20px}
+h1 span{font-weight:200;color:var(--lime)}
+.lead{font-size:clamp(18px,2.4vw,22px);line-height:1.35;letter-spacing:-.01em;color:var(--text2);max-width:30em;margin-bottom:40px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.plan{position:relative;display:grid;grid-template-columns:22px 1fr;column-gap:14px;align-items:center;text-align:left;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--cell);color:var(--text);font:inherit;cursor:pointer;transition:border-color .3s,background-color .3s}
+.plan::before{content:"";grid-row:1/4;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mut);box-sizing:border-box;transition:border-color .3s,box-shadow .3s}
+.plan[aria-checked="true"]{border-color:var(--lime);background:rgba(200,245,60,.06)}
+.plan[aria-checked="true"]::before{border-color:var(--lime);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 11px var(--lime)}
+.plan:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.plan b{font-weight:600;font-size:17px;display:flex;align-items:center;gap:8px}
+.tag{font:600 9px/18px ui-monospace,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;padding:0 7px;border-radius:999px;background:rgba(200,245,60,.12);color:var(--lime)}
+.price{font:800 28px/1.1 var(--poster);letter-spacing:-.03em;color:var(--chalk);margin:8px 0 2px}
+.price s{font:200 18px var(--poster);color:var(--mut);margin-right:8px}
+.price em{font-style:normal;font-weight:200;font-size:17px;color:var(--text2)}
+.plan small{font-size:13px;color:var(--mut)}
+.go{align-self:flex-start;height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--lime);color:#0a0a0a;font:600 17px var(--ui);cursor:pointer;transition:transform .45s var(--spring),opacity .3s}
+.go:active{transform:scale(.95)}.go[aria-busy="true"]{opacity:.6}
+.go:focus-visible{outline:2px solid var(--chalk);outline-offset:3px}
+.fine{color:var(--mut);font-size:14px;margin-top:14px}
+.fine b{color:var(--text2);font-weight:600}
+.also{margin-top:36px;color:var(--text2);font-size:15px;max-width:34em}
+.key{font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--chalk);margin-bottom:16px;user-select:all}
+.how{color:var(--text2);margin-top:20px;max-width:32em}
+.how b{color:var(--chalk);font-weight:600}
+.err{color:var(--seal)}
+.note{margin-top:auto;padding-top:72px;color:var(--mut);font-size:13px;max-width:52ch}
+footer{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}
+footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--lime)}
+@media (max-width:560px){.plans{grid-template-columns:1fr}.go{align-self:stretch}}
+@media (prefers-reduced-motion:reduce){.go,.plan,.plan::before{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="top" href="/yohaku" aria-label="Yohaku">Yohaku<i lang="ja" aria-hidden="true">余白</i></a>
+  <section id="pick">
+    <h1>Yohaku <span>Pro.</span></h1>
+    <p class="lead">Every look, theme and pet. Fidget toys, voice memos and reminders. For Yohaku on Windows and the web.</p>
+    <div class="plans" role="radiogroup" aria-label="Plan">
+      <button class="plan" type="button" role="radio" data-plan="lifetime"><b>Lifetime <span class="tag">Best value</span></b><span class="price"><s id="was">$24.99</s>$14.99</span><small id="once">One payment, no subscription.</small></button>
+      <button class="plan" type="button" role="radio" data-plan="yearly"><b>Yearly <span class="tag">3 days free</span></b><span class="price">$9.99 <em>a year</em></span><small>$0.83 a month</small></button>
+    </div>
+    <button class="go" id="go" type="button">Get Pro for life · $14.99</button>
+    <p class="fine" id="fine"></p>
+    <p class="also">Bought it already? <a href="/yohaku/licence/">Find my key</a>. On a Mac, iPhone, iPad or Android phone, Pro is inside the app, from the App Store or Google Play.</p>
+  </section>
+  <section id="got" hidden>
+    <h1>It’s <span>yours.</span></h1>
+    <p class="lead" id="wait" role="status" aria-live="polite">One moment: making your key…</p>
+    <div id="ready" hidden>
+      <p class="key" id="key"></p>
+      <button class="go" id="copy" type="button">Copy</button>
+      <p class="how">In Yohaku, open <b>Pro</b>, choose <b>Restore purchase</b> and paste it in. <span id="mail"></span></p>
+    </div>
+  </section>
+  <p class="note">Prices in US dollars before tax; checkout shows your local price. Orders are processed by Paddle, the Merchant of Record. 14-day refunds, no questions.</p>
+  <footer><a href="/yohaku">Yohaku</a><a href="/yohaku/licence/">Find my key</a><a href="/yohaku/terms/">Terms</a><a href="/refunds">Refunds</a><a href="/yohaku/privacy/">Privacy</a><a href="mailto:hello@blushore.live">hello@blushore.live</a></footer>
+</main>
+<script>
+/* Yohaku Pro: Paddle.js v2 overlay checkout. The client token (shared with LP33 and Ownplay) and price ids are public by design.
+   The Windows / web app opens this page as /yohaku/buy/?plan=lifetime|yearly (Yohaku app/src/lib/pro.ts BUY_URL):
+   that plan is picked and checkout opens straight away. After payment the key service makes the key (and emails it). */
+const PRO={token:'live_6b9ecef5bf1daa0eb3bba2227d9',
+  price:{lifetime:'pri_01m915k9ecs5w8cfb829m5sccb',yearly:'pri_01m915k9yzs7q17kxjfvzyq930'},
+  keys:'https://yohaku-keys.metro-player.workers.dev', // GET /key?txn= → {key,email,tier}; 404 while it is being made
+  launchEnds:new Date(2027,1,1).getTime()}; // the struck $24.99 shows only before 1 Feb 2027
+const $=id=>document.getElementById(id),q=new URLSearchParams(location.search);
+if(Date.now()<PRO.launchEnds)$('once').textContent='Launch price until 1 Feb 2027.';else $('was').remove();
+let plan=q.get('plan')==='yearly'?'yearly':'lifetime';
+const plans=[...document.querySelectorAll('.plan')];
+function show(){
+  plans.forEach(b=>{const on=b.dataset.plan===plan;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
+  $('go').textContent=plan==='lifetime'?'Get Pro for life · $14.99':'Try 3 days free';
+  $('fine').innerHTML=plan==='lifetime'?'Pay once. <b>Yours forever.</b> No subscription.':'Then $9.99 a year. Cancel anytime.';
+}
+plans.forEach(b=>{
+  b.addEventListener('click',()=>{plan=b.dataset.plan;show()});
+  b.addEventListener('keydown',e=>{if(!/^Arrow/.test(e.key))return;e.preventDefault();plan=plan==='lifetime'?'yearly':'lifetime';show();plans.find(p=>p.dataset.plan===plan).focus()});
+});
+show();
+
+/* after payment the key service needs a few seconds: ask every 2 s for up to 60 s */
+let run=0;
+function showKey(txn){
+  const me=++run,t0=Date.now();
+  $('pick').hidden=true;$('got').hidden=false;scrollTo(0,0);
+  const late=()=>{$('wait').className='lead err';$('wait').textContent='Your key is on its way by email. Not there in ten minutes? Write to hello@blushore.live.'};
+  if(!txn)return late();
+  const ask=async()=>{
+    if(me!==run)return;
+    try{
+      const r=await fetch(`${PRO.keys}/key?txn=${encodeURIComponent(txn)}`,{cache:'no-store'});
+      if(r.ok){const{key,email}=await r.json();
+        $('wait').hidden=true;$('key').textContent=key;$('ready').hidden=false;
+        $('mail').textContent=email?`It’s in your email too (${email}).`:'It’s in your email too.';$('copy').focus();return}
+      if(r.status!==404)return late();
+    }catch{/* offline for a moment: keep asking */}
+    if(Date.now()-t0>60000)return late();
+    setTimeout(ask,2000);
+  };
+  ask();
+}
+$('copy').addEventListener('click',async()=>{
+  const k=$('key').textContent,b=$('copy');
+  try{await navigator.clipboard.writeText(k)}catch{const r=document.createRange();r.selectNodeContents($('key'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
+  b.textContent='Copied';
+});
+
+let pp=null;
+const load=()=>pp||(pp=new Promise((ok,no)=>{
+  const sc=document.createElement('script');sc.src='https://cdn.paddle.com/paddle/v2/paddle.js';
+  sc.onload=()=>{Paddle.Initialize({token:PRO.token,eventCallback:ev=>{
+    if(ev.name==='checkout.completed'){Paddle.Checkout.close();showKey(ev.data&&ev.data.transaction_id)}}});ok()};
+  sc.onerror=()=>{pp=null;sc.remove();no()};
+  document.head.appendChild(sc);
+}));
+async function checkout(auto){
+  const go=$('go');go.setAttribute('aria-busy','true');
+  try{await load();Paddle.Checkout.open({items:[{priceId:PRO.price[plan],quantity:1}],settings:{displayMode:'overlay',theme:'dark'}})}
+  catch{if(auto!==true)location.href='mailto:hello@blushore.live?subject=Yohaku%20Pro'}
+  finally{go.removeAttribute('aria-busy')}
+}
+$('go').addEventListener('click',checkout);
+/* came from the app with a plan picked: straight into checkout; otherwise get Paddle ready in the background */
+if(q.has('plan'))checkout(true);else load().catch(()=>{});
+</script>
+</body>
+</html>

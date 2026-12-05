@@ -1,6 +1,6 @@
 # Blu Shore
 
-> Blu Shore is a solo musician and app developer. blushore.live is the home of Blu Shore's music, live streams and three apps, each made by Blu alone: LP33, Ownplay and Yohaku. Each app is a one-time purchase with no subscription, no account, no tracking and no ads.
+> Blu Shore is a solo musician and app developer. blushore.live is the home of Blu Shore's music, live streams and three apps, each made by Blu alone: LP33, Ownplay and Yohaku. Each app is free to download with a paid Pro upgrade, and none has an account, tracking or ads. LP33 Pro and Ownplay Pro are one-time purchases; Yohaku Pro is lifetime or yearly.
 
 ## LP33: a music player for album people
 - What it is: your saved albums from Spotify or Apple Music on one living wall, played as whole records. LP33 does not stream music itself; it plays through your own Spotify or Apple Music.
@@ -19,7 +19,11 @@
 
 ## Yohaku: a month planner and a whiteboard on one sheet
 - Plan by hand, think out loud. On the Mac App Store (https://apps.apple.com/app/id6831568986) and Google Play now; iPhone soon.
+- Price: free (the whole planner). Yohaku Pro adds the Pro looks, every theme and pet, fidget toys, voice memos, reminders, widgets and the Mac live wallpaper: $14.99 once (lifetime; launch price until 1 February 2027, then $24.99) or $9.99 a year with a 3-day free trial, cancel anytime. In the app through the App Store or Google Play; for Windows and the web on blushore.live through Paddle (Merchant of Record), with a licence key by email. 14-day refund, no questions asked.
 - Page: https://blushore.live/yohaku
+- Buy Pro (Windows and the web): https://blushore.live/yohaku/buy/
+- Find my key: https://blushore.live/yohaku/licence/
+- Privacy policy: https://blushore.live/yohaku/privacy/
 
 ## Policies and contact
 - Terms: https://blushore.live/terms

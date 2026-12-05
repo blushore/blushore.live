@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find my key · Yohaku Pro</title>
+<meta name="description" content="Bought Yohaku Pro for Windows or the web? Type your email and your key comes to your inbox again.">
+<link rel="canonical" href="https://blushore.live/yohaku/licence/">
+<meta name="theme-color" content="#040405">
+<link rel="icon" href="/assets/img/yohaku/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;800&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Yohaku's own look (night paper), token for token from #p-yohaku in /styles.css */
+:root{--bg:#040405;--panel:#121214;--cell:rgba(255,255,255,.045);--line:rgba(255,255,255,.14);--text:#f5f5f7;--text2:rgba(245,245,247,.72);--mut:rgba(235,235,245,.45);
+  --chalk:#f5f2ea;--lime:#c8f53c;--seal:#ff6a4d;--ui:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--poster:"Outfit",var(--ui);
+  --round:ui-rounded,"SF Pro Rounded","Zen Maru Gothic",var(--ui);--spring:cubic-bezier(.32,1.28,.5,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 17px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+::selection{background:var(--lime);color:#0a0a0a}
+main{position:relative;max-width:720px;margin:0 auto;padding:40px 24px 64px;min-height:100svh;display:flex;flex-direction:column}
+main::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:var(--seal);opacity:.5}
+a{color:var(--text);text-underline-offset:3px}
+.top{display:flex;align-items:center;height:48px;gap:.12em;color:var(--chalk);text-decoration:none;font:700 26px/1 var(--round);letter-spacing:-.03em;align-self:flex-start}
+.top i{font:700 10px/1 "Zen Maru Gothic",var(--round);font-style:normal;color:var(--seal);align-self:flex-start;margin-top:10px}
+h1{font:800 clamp(56px,13vw,112px)/.92 var(--poster);letter-spacing:-.04em;color:var(--chalk);margin:clamp(48px,10vh,96px) 0 20px}
+h1 span{font-weight:200;color:var(--lime)}
+.lead{font-size:clamp(18px,2.4vw,22px);line-height:1.35;letter-spacing:-.01em;color:var(--text2);max-width:30em;margin-bottom:40px}
+.go{align-self:flex-start;height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--lime);color:#0a0a0a;font:600 17px var(--ui);cursor:pointer;transition:transform .45s var(--spring),opacity .3s}
+.go:active{transform:scale(.95)}.go[aria-busy="true"]{opacity:.6}
+.go:focus-visible{outline:2px solid var(--chalk);outline-offset:3px}
+.err{color:var(--seal)}
+.note{margin-top:auto;padding-top:72px;color:var(--mut);font-size:13px;max-width:52ch}
+footer{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}
+footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--lime)}
+form{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input{flex:1 1 260px;min-width:0;height:56px;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font:inherit}
+input:focus{outline:none;border-color:var(--lime)}
+.go[disabled]{opacity:.5;pointer-events:none}
+#msg{min-height:1.5em}.done{font-size:20px;color:var(--chalk)}
+.note a{color:var(--text2)}
+@media (max-width:560px){.go{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.go{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="top" href="/yohaku" aria-label="Yohaku">Yohaku<i lang="ja" aria-hidden="true">余白</i></a>
+  <h1>Find my <span>key.</span></h1>
+  <p class="lead">Type the email you bought Yohaku Pro with. Every key of that email comes back to your inbox.</p>
+  <form id="f" novalidate>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+    <button class="go" type="submit" id="go">Send it</button>
+  </form>
+  <p id="msg" role="status" aria-live="polite"></p>
+  <p class="note">In Yohaku, open Pro, choose Restore purchase and paste the key. Bought Pro in the App Store or Google Play? Restore purchase there needs no key. Still stuck? Write to <a href="mailto:hello@blushore.live">hello@blushore.live</a>.</p>
+  <footer><a href="/yohaku">Yohaku</a><a href="/yohaku/buy/">Get Pro</a><a href="/yohaku/terms/">Terms</a><a href="/refunds">Refunds</a><a href="/yohaku/privacy/">Privacy</a><a href="mailto:hello@blushore.live">hello@blushore.live</a></footer>
+</main>
+<script>
+const f=document.getElementById('f'),input=document.getElementById('email'),go=document.getElementById('go'),msg=document.getElementById('msg');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();const email=input.value.trim();msg.className='';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.className='err';msg.textContent='That doesn’t look like an email address.';input.focus();return}
+  go.disabled=true;go.textContent='Sending…';
+  try{ // JSON as text/plain: a simple request, no CORS preflight
+    const r=await fetch('https://yohaku-keys.metro-player.workers.dev/resend',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({email})});
+    if(!r.ok)throw new Error(r.status);
+    f.hidden=true;msg.className='done';msg.textContent='If that address bought Yohaku Pro, its key is on its way.';
+  }catch{msg.className='err';msg.textContent='Couldn’t reach the key service. Try again in a moment, or write to hello@blushore.live.';go.disabled=false;go.textContent='Send it'}
+});
+</script>
+</body>
+</html>
