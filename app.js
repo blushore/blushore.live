@@ -14,7 +14,8 @@ const LINKS = {
   email:     '',            // e.g. 'blu@blushore.live'                 (hidden while empty)
   metroMac:      'https://github.com/blushore/lp33/releases/latest/download/LP33-Apple-Silicon.dmg', // LP33 for Apple Silicon Macs (repo blushore/lp33, renamed from metro 2026-11-13)
   metroMacIntel: 'https://github.com/blushore/lp33/releases/latest/download/LP33-Intel.dmg',         // LP33 for Intel Macs
-  lp33Windows:   'https://github.com/blushore/lp33/releases/latest/download/LP33-Setup.exe', // LP33 for Windows 10 / 11 (installer, from 1.0.1; not code-signed yet)
+  lp33Windows:   'https://github.com/blushore/lp33/releases/latest/download/LP33-Setup.exe', // LP33 for Windows 10 / 11 (installer, from 1.0.1; not code-signed yet). Once the LP33 repo's fixed release "windows" exists (LP33 tools/release/publish.cjs windows), point this at releases/download/windows/LP33-Setup.exe: always the version the Microsoft Store has live
+  lp33MsStore:   '', // LP33 in the Microsoft Store (https://apps.microsoft.com/detail/<id>): once set, it is the Windows button and the installer becomes a small link under it
   lp33AppStore:  'https://apps.apple.com/app/id6831910246', // LP33 on the App Store, iPhone and iPad (live 2026-11-12)
   lp33Play:      '',  // LP33 on Google Play: once set, it takes the Android button's place (the APK below is hidden)
   lp33Android:   '', // offline for now (2026-11-16); was 'https://github.com/blushore/lp33/releases/download/android-1.0/LP33-Android.apk' (Android 13+ APK, fixed release android-1.0, now a draft)
@@ -464,17 +465,20 @@ const macKeys = intel ? ['metroMacIntel', 'metroMac'] : ['metroMac', 'metroMacIn
 const PLATS = [
   [macKeys[0], 'mac', 'Download for Mac', intel ? 'Intel Mac' : 'Mac', true],
   [macKeys[1], 'mac', intel ? 'Apple Silicon Mac' : 'Intel Mac', intel ? 'Mac' : 'Intel Mac', true],
+  ['lp33MsStore', 'win', 'Get it from Microsoft', 'Windows', false],
   ['lp33Windows', 'win', 'Download for Windows', 'Windows', /\.(exe|msi|msix|zip)$/i.test(LINKS.lp33Windows)],
   ['lp33AppStore', 'ios', 'Get it on the App Store', 'iPhone and iPad', false],
   ['lp33Play', 'android', 'Get it on Google Play', 'Android', false],
   ['lp33Android', 'android', 'Download for Android', 'Android', true],
-].filter(([k]) => LINKS[k] && !(k === 'lp33Android' && LINKS.lp33Play));
+].filter(([k]) => LINKS[k] && !(k === 'lp33Android' && LINKS.lp33Play) && !(k === 'lp33Windows' && LINKS.lp33MsStore));
 const mine = PLATS.some(x => x[1] === plat) ? PLATS.filter(x => x[1] === plat) : PLATS.filter(x => x[1] === 'mac');
 const others = PLATS.filter(x => !mine.includes(x));
 const dlA = ([k, , , , file], cls, text) => `<a${cls ? ` class="${cls}"` : ''} href="${LINKS[k]}"${file ? ' download' : ' target="_blank" rel="noopener"'}>${text}</a>`;
 const dlHTML = mine.map((x, i) => dlA(x, `pill ${i ? 'ghost' : 'pink'}`, x[2])).join('')
+  // Store copy first; the installer (same version, never code-signed) as a quiet second way in
+  + (mine.some(x => x[0] === 'lp33MsStore') && LINKS.lp33Windows ? `<p class="lp-on">Or <a href="${LINKS.lp33Windows}" download>download the installer</a>. Windows may warn you the first time: choose More info, then Run anyway.</p>` : '')
   // the Windows installer isn't code-signed yet, so SmartScreen warns once; say how to get past it
-  + (mine.some(x => x[1] === 'win') ? '<p class="lp-on">Windows may warn you the first time. Choose More info, then Run anyway.</p>' : '')
+  + (mine.some(x => x[0] === 'lp33Windows') ? '<p class="lp-on">Windows may warn you the first time. Choose More info, then Run anyway.</p>' : '')
   // the APK (before Google Play) only remote-controls Spotify on a computer, and Android asks before installing it
   + (mine.some(x => x[0] === 'lp33Android') ? '<p class="lp-on">Plays Spotify on your Mac or PC: keep LP33 open there. Android asks once to allow the install.</p>' : '')
   + (others.length ? `<p class="lp-on">Also on ${others.map(x => dlA(x, '', x[3])).join('<span aria-hidden="true"> · </span>')}</p>` : '');
