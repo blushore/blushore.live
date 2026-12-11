@@ -14,7 +14,7 @@ const LINKS = {
   email:     '',            // e.g. 'blu@blushore.live'                 (hidden while empty)
   metroMac:      'https://github.com/blushore/lp33/releases/latest/download/LP33-Apple-Silicon.dmg', // LP33 for Apple Silicon Macs (repo blushore/lp33, renamed from metro 2026-11-13)
   metroMacIntel: 'https://github.com/blushore/lp33/releases/latest/download/LP33-Intel.dmg',         // LP33 for Intel Macs
-  lp33Windows:   'https://github.com/blushore/lp33/releases/latest/download/LP33-Setup.exe', // LP33 for Windows 10 / 11 (installer, from 1.0.1; not code-signed yet). Once the LP33 repo's fixed release "windows" exists (LP33 tools/release/publish.cjs windows), point this at releases/download/windows/LP33-Setup.exe: always the version the Microsoft Store has live
+  lp33Windows:   'https://github.com/blushore/lp33/releases/download/windows/LP33-Setup.exe', // LP33 for Windows 10 / 11 (installer, not code-signed yet): the LP33 repo's fixed release "windows", always the version the Microsoft Store has live (LP33 tools/release/publish.cjs windows; was releases/latest until 2026-12-11)
   lp33MsStore:   '', // LP33 in the Microsoft Store (https://apps.microsoft.com/detail/<id>): once set, it is the Windows button and the installer becomes a small link under it
   lp33AppStore:  'https://apps.apple.com/app/id6831910246', // LP33 on the App Store, iPhone and iPad (live 2026-11-12)
   lp33Play:      '',  // LP33 on Google Play: once set, it takes the Android button's place (the APK below is hidden)
