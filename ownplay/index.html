@@ -573,7 +573,7 @@ button.btn{border:0;cursor:pointer}
     <details class="rv"><summary>Does anything go through a server?<i></i></summary><p>Your devices talk straight to your Mac, encrypted. Nothing passes through a server of mine.</p></details>
     <details class="rv"><summary>What if my Mac goes to sleep?<i></i></summary><p>The library sleeps with it. Keep the Mac on and awake while you watch.</p></details>
     <details class="rv"><summary>What happens after two devices?<i></i></summary><p>Devices you have already paired keep working for good. Ownplay Pro lets you add as many as you like.</p></details>
-    <details class="rv"><summary>Does it run on Windows?<i></i></summary><p>Yes, Windows 10 and 11. Auto HDR is Mac only for now. Windows may say it doesn't recognise the app the first time: choose More info, then Run anyway.</p></details>
+    <details class="rv"><summary>Does it run on Windows?<i></i></summary><p>Yes, Windows 10 and 11, from the Microsoft Store. Auto HDR is Mac only for now.</p></details>
     <details class="rv"><summary>How does Pro unlock?<i></i></summary><p>Your licence appears right after you pay, and arrives by email too. Paste it in Ownplay under Settings, General, License. One licence per household, on the computer that runs your library. Lost it? <a href="/ownplay/licence">Find my licence</a>.</p></details>
     </div>
   </section>
@@ -689,18 +689,19 @@ const ixEl=document.getElementById('ix');new IntersectionObserver(([e])=>ixEl.cl
 })();
 
 /* downloads: the visitor's computer first, the other one as a quiet line; phones and tablets go to the price.
+   Windows goes to the Microsoft Store (signed by Microsoft, updated by the Store); the installer stays as a quiet line.
    Macs get the Apple silicon build unless the browser reports an Intel chip (Chromium only; Safari says Intel on every Mac). */
 const REL='https://github.com/blushore/ownplay-releases/releases/latest/download/';
-const DL={mac:REL+'Ownplay-Apple-Silicon.dmg',intel:REL+'Ownplay-Intel.dmg',win:REL+'Ownplay-Setup.exe'};
+const DL={mac:REL+'Ownplay-Apple-Silicon.dmg',intel:REL+'Ownplay-Intel.dmg',win:'https://apps.microsoft.com/detail/9P4GJV6L4J2X',exe:REL+'Ownplay-Setup.exe'};
 {const ua=navigator.userAgent,touch=navigator.maxTouchPoints>1,
    os=/Windows/.test(ua)?'win':(/Macintosh/.test(ua)&&!touch)?'mac':null,
    alt=document.querySelector('[data-alt]'),
-   link=(k,t)=>`<a href="${DL[k]}" download>${t}</a>`;
+   link=(k,t)=>`<a href="${DL[k]}"${k==='win'?'':' download'}>${t}</a>`;
  const show=intel=>{
    const own=os==='win'?'win':intel?'intel':'mac';
-   document.querySelectorAll('[data-dl]').forEach(a=>{a.href=DL[own];a.textContent=a.closest('.nav')?'Download':'Download for '+(os==='win'?'Windows':'Mac');a.setAttribute('download','')});
+   document.querySelectorAll('[data-dl]').forEach(a=>{a.href=DL[own];a.textContent=a.closest('.nav')?(own==='win'?'Get it':'Download'):own==='win'?'Get it from Microsoft Store':'Download for Mac';if(own!=='win')a.setAttribute('download','')});
    if(alt)alt.innerHTML=os==='win'
-     ?`Windows may not recognise it at first: More info, then Run anyway. Also for Mac: ${link('mac','Apple&nbsp;silicon')} or ${link('intel','Intel')}.`
+     ?`No Microsoft Store? ${link('exe','Get the installer')}. Also for Mac: ${link('mac','Apple&nbsp;silicon')} or ${link('intel','Intel')}.`
      :(intel?`For an Intel Mac. On Apple silicon: ${link('mac','this one')}.`:`For Apple silicon. On an Intel Mac: ${link('intel','this one')}.`)+` Also for ${link('win','Windows')}.`;};
  if(os){show(false);
    if(os==='mac'&&navigator.userAgentData?.getHighEntropyValues)
